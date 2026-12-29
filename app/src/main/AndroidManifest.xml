@@ -6,6 +6,7 @@
 
     <application
         android:icon="@drawable/logo"
+        android:roundIcon="@drawable/logo"
         android:label="My Money Book"
         android:theme="@style/Theme.AppCompat.Light.NoActionBar"
         android:allowBackup="false">
