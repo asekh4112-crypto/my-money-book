@@ -1,4 +1,5 @@
-package com.moneybook
+
+        package com.moneybook
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -109,7 +110,14 @@ class MainActivity : AppCompatActivity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(24), dp(16), dp(24))
         }
-        body.addView(text(if (tab == 0) "My Money Book" else tabs[tab], 22f, ink, true))
+        val head = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+        if (tab == 0) {
+            val logo = android.widget.ImageView(this)
+            logo.setImageResource(R.drawable.logo)
+            head.addView(logo, LinearLayout.LayoutParams(dp(40), dp(40)).apply { rightMargin = dp(10) })
+        }
+        head.addView(text(if (tab == 0) "My Money Book" else tabs[tab], 22f, ink, true))
+        body.addView(head)
         val shown = all.filter { fmt("yyyy-MM", it.time) == fmt("yyyy-MM", month.timeInMillis) }
         when (tab) {
             0 -> home(body, all)
