@@ -5,6 +5,7 @@
     <uses-permission android:name="android.permission.READ_SMS" />
 
     <application
+        android:icon="@drawable/logo"
         android:label="My Money Book"
         android:theme="@style/Theme.AppCompat.Light.NoActionBar"
         android:allowBackup="false">
